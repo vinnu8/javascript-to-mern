@@ -1,5 +1,5 @@
 
-# Smart Tip Calculator
+# Smart Tip Generator
 
 A simple and interactive tip calculator built using HTML, CSS, and JavaScript.
 
