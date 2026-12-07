@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main">
+        <h1 id="tip">Tip Us</h1>
+        <div id="bg">
+            <div id="bill">
+                Bill Amount: <br>
+                <input type="number" id="billAmount" placeholder="Enter bill amount">
+                <br><br><br>
+                Select Tip %: <br>
+                <div id="tipButtons">
+                    <button class="tipButton" value="5">5%</button>
+                    <button class="tipButton" value="10">10%</button>
+                    <button class="tipButton" value="15">15%</button>
+                    <button class="tipButton" value="20">20%</button>
+                    <button class="tipButton" value="25">25%</button>
+                    <input type="number" id="customTip" placeholder="Custom %">
+                </div><br>
+                Number of People: <br>
+                <input type="number" id="numPeople" placeholder="Enter number of people">
+            </div>
+            <div id="display">
+                <p>Tip Amount: <span class="amt" id="tipamt">₹0.00</span></p><br>
+                <p>Total Amount: <span class="amt" id="totalamt">₹0.00</span></p><br>
+                <p>Per Person: <span class="amt" id="perpersonamt">₹0.00</span></p><br>
+                <button id="calculate">Calculate</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

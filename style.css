@@ -1,0 +1,133 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body{
+    height: 100%;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+#main{
+    background-color: rgb(150, 227, 246);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+#tip{
+    position: absolute;
+    top: 7%;
+}
+
+#bg{
+    background-color: rgb(249, 255, 253);
+    height: 80%;
+    width: 75%;
+    margin-top: 90px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    font-size: 80px;
+}
+
+#bill{
+    height: 80%;
+    width: 40%;
+    border-radius: 15px;
+    font-size: 25px;
+    margin-top: 35px;
+}
+
+#display{
+    height: 80%;
+    width: 40%;
+    background-color: rgb(62, 118, 146);
+    border-radius: 15px;
+    font-size: 25px;
+    color: white;
+    padding: 40px;
+}
+
+.amt{
+    color: rgb(74, 225, 239);
+    font-size: 40px;
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+#calculate{
+    height: 50px;
+    width: 100%;
+    border-radius: 7px;
+    font-size: 35px;
+    margin-top: 120px;
+    background-color: rgb(47, 89, 110);
+    color: white;
+    border: none;
+}
+
+#calculate:hover{
+    background-color: rgb(98, 147, 179);
+    cursor: pointer;
+}
+
+#billAmount{
+    height: 40px;
+    width: 80%;
+    border-radius: 7px;
+    font-size: 20px;
+    margin-top: 20px;
+    padding-left: 10px;
+    border: 2px solid rgb(155, 190, 208);
+}
+
+#tipButtons{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.tipButton{
+    height: 50px;
+    width: 120px;
+    border-radius: 7px;
+    font-size: 20px;
+    margin-top: 10px;
+    background-color: rgb(62, 118, 146);
+    color: white;
+    border: none;
+}
+
+.tipButton:hover{
+    background-color: rgb(98, 147, 179);
+    cursor: pointer;
+}
+
+#customTip{
+    height: 50px;
+    width: 120px;
+    border-radius: 7px;
+    font-size: 20px;
+    margin-top: 10px;
+    background-color: azure;
+    color: rgb(28, 70, 98);
+    border: none;
+    padding-left: 10px;
+}
+
+#numPeople{
+    height: 40px;
+    width: 80%;
+    border-radius: 7px;
+    font-size: 20px;
+    margin-top: 20px;
+    padding-left: 10px;
+    border: 2px solid rgb(155, 190, 208);
+}
