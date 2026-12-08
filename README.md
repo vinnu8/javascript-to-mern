@@ -75,8 +75,7 @@ My journey of learning JavaScript, strengthening my frontend skills, exploring A
 | Project | Concepts | Status |
 |---|---|---|
 | Smart Tip Calculator | Variables, operators, functions | ✅ Done |
-| Quiz Application | Conditions, loops | ⏳ Upcoming |
-| Password Generator | Functions, randomness | ⏳ Upcoming |
+| Quiz Application | Conditions, loops, Functions | ✅ Done |
 | To-do Application | Arrays, DOM | ⏳ Upcoming |
 | Notes Application | Local Storage | ⏳ Upcoming |
 | Weather Application | APIs, Async/Await | ⏳ Upcoming |
