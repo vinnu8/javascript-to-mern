@@ -1,64 +1,27 @@
-function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(function (page) {
+//Navigations
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(page => {
         page.classList.add('hidden');
     });
     document.getElementById(pageId).classList.remove('hidden');
 }
 
-document.getElementById('alltasks').addEventListener('click', function () {
-    showPage('homepage');
+document.getElementById('alltasks').addEventListener('click', ()=>{
+    showPage('homepage')
 });
 
-document.getElementById('calender').addEventListener('click', function () {
-    showPage('calendarpage');
-});
+document.getElementById('calender').addEventListener('click', ()=>{
+    showPage('calendarpage')
+})
 
-// Sidebar: open a category page, or delete a category with its 'x' (works for categories added later too)
-document.getElementById('sidemain').addEventListener('click', function (event) {
-    if (event.target.classList.contains('delcat')) {
-        deleteCategory(event.target);
-    } else if (event.target.classList.contains('cat')) {
-        showPage(event.target.dataset.page);
-    }
-});
+document.querySelectorAll('.cat').forEach((button)=>{
+    button.addEventListener('click',()=>{
+        const id=button.dataset.page;
+        showPage(id);
+    })
+})
 
-function deleteCategory(deleteBtn) {
-    var row = deleteBtn.parentElement;
-    var catBtn = row.querySelector('.cat');
-    var page = document.getElementById(catBtn.dataset.page);
-    if (!confirm('Delete "' + catBtn.textContent.trim() + '" category?')) return;
-    var wasVisible = page && !page.classList.contains('hidden');
-    row.remove();
-    if (page) page.remove();
-    if (wasVisible) showPage('homepage');
-}
-
-// Fill the calendar with the current month's days
-var today = new Date();
-var totalDays = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
-var firstDay = new Date(today.getFullYear(), today.getMonth(), 1).getDay();
-var daysContainer = document.getElementById('days');
-
-document.getElementById('calendar-title').textContent =
-    today.toLocaleString('default', { month: 'long' }) + ' ' + today.getFullYear();
-
-for (var i = 0; i < firstDay; i++) {
-    var emptyDay = document.createElement('div');
-    emptyDay.className = 'day';
-    daysContainer.appendChild(emptyDay);
-}
-
-for (var day = 1; day <= totalDays; day++) {
-    var dayDiv = document.createElement('div');
-    dayDiv.className = 'day';
-    dayDiv.textContent = day;
-    if (day === today.getDate()) {
-        dayDiv.classList.add('today');
-    }
-    daysContainer.appendChild(dayDiv);
-}
-
-// --- Add a category with the '+' beside "Categories" ---
+//Add category
 document.getElementById('addcat').addEventListener('click', function () {
     var name = prompt('Category name?');
     if (!name || !name.trim()) return;
@@ -96,21 +59,27 @@ document.getElementById('addcat').addEventListener('click', function () {
     showPage(pageId);
 });
 
-// --- Filters: Completed / Pending / Overdue (click again to show all) ---
-var activeFilter = null;
-document.querySelectorAll('[data-filter]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-        activeFilter = activeFilter === btn.dataset.filter ? null : btn.dataset.filter;
-        document.querySelectorAll('[data-filter]').forEach(function (b) {
-            b.classList.toggle('active', b.dataset.filter === activeFilter);
-        });
-        document.querySelectorAll('[data-group]').forEach(function (group) {
-            group.classList.toggle('hidden', activeFilter !== null && group.dataset.group !== activeFilter);
-        });
-    });
+//Open a category page, or delete a category
+document.getElementById('sidemain').addEventListener('click', function (event) {
+    if (event.target.classList.contains('delcat')) {
+        deleteCategory(event.target);
+    } else if (event.target.classList.contains('cat')) {
+        showPage(event.target.dataset.page);
+    }
 });
 
-// --- Add a task with the '+' beside a heading ---
+function deleteCategory(deleteBtn) {
+    var row = deleteBtn.parentElement;
+    var catBtn = row.querySelector('.cat');
+    var page = document.getElementById(catBtn.dataset.page);
+    if (!confirm('Delete "' + catBtn.textContent.trim() + '" category?')) return;
+    var wasVisible = page && !page.classList.contains('hidden');
+    row.remove();
+    if (page) page.remove();
+    if (wasVisible) showPage('homepage');
+}
+
+//Add a task
 function createTask(name, date) {
     var task = document.createElement('div');
     task.className = 'task enter';
@@ -142,7 +111,21 @@ document.addEventListener('click', function (event) {
     list.appendChild(createTask(name.trim(), date.trim() || todayText));
 });
 
-// --- Complete a task: animate it, then move it to Completed (unticking moves it back to Pending) ---
+//Filters: Completed / Pending / Overdue. (click again to show all)
+var activeFilter = null;
+document.querySelectorAll('[data-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        activeFilter = activeFilter === btn.dataset.filter ? null : btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.filter === activeFilter);
+        });
+        document.querySelectorAll('[data-group]').forEach(function (group) {
+            group.classList.toggle('hidden', activeFilter !== null && group.dataset.group !== activeFilter);
+        });
+    });
+});
+
+//Complete a task: move it to Completed (unticking moves it back to Pending)
 document.querySelectorAll('.task-checkbox:checked').forEach(function (checkbox) {
     checkbox.closest('.task').classList.add('done');
 });
@@ -168,3 +151,28 @@ document.addEventListener('change', function (event) {
         }
     }
 });
+
+// Fill the calendar with the current month's days
+var today = new Date();
+var totalDays = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+var firstDay = new Date(today.getFullYear(), today.getMonth(), 1).getDay();
+var daysContainer = document.getElementById('days');
+
+document.getElementById('calendar-title').textContent =
+    today.toLocaleString('default', { month: 'long' }) + ' ' + today.getFullYear();
+
+for (var i = 0; i < firstDay; i++) {
+    var emptyDay = document.createElement('div');
+    emptyDay.className = 'day';
+    daysContainer.appendChild(emptyDay);
+}
+
+for (var day = 1; day <= totalDays; day++) {
+    var dayDiv = document.createElement('div');
+    dayDiv.className = 'day';
+    dayDiv.textContent = day;
+    if (day === today.getDate()) {
+        dayDiv.classList.add('today');
+    }
+    daysContainer.appendChild(dayDiv);
+}
