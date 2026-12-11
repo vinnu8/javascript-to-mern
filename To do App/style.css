@@ -51,12 +51,18 @@ html, body{
     background-color: #d4edf9;
 }
 
-#title{
+#category{
+    display: flex;
+    justify-content: space-between;
     margin-top: 50px;
     margin-bottom: 20px;
     color:#a3a3a3;
-}
+    font-size: 30px;
 
+}
+#addcat{
+    cursor: pointer;
+}
 .cat{
     background-color: #ffffff;
     border: none;
@@ -75,9 +81,9 @@ html, body{
     height: 100%;
 }
 #buttons{
-    height: 30%;
+    height: 15%;
     padding: 40px;
-    padding-top: 100px;
+    padding-top: 60px;
     font-size: 20px;
     background-color: #90c7eb;
     width: 100%;
@@ -97,4 +103,177 @@ html, body{
 
 .pagebtn:hover{
     border-bottom: 3px solid #3277a8;
+}
+
+#taskheading{
+    height: 10%;
+    padding: 40px;
+    padding-top: 20px;
+    font-size: 20px;
+    background-color: #dedede;
+    border-left: 8px solid #488bbe;
+}
+
+#tasklist{
+    height: 70%;
+    padding: 40px;
+    padding-top: 20px;
+    font-size: 20px;
+}
+
+.title{
+    font-size: 20px;
+    color: gray;
+}
+
+.task{
+    height: 50px;
+    width: 100%;
+    background-color: #dadada;
+    margin: 15px 0px;
+    padding: 0px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+.taskname{
+    font-size: 20px;
+    color: rgb(88, 88, 88);
+    margin-left: 20px;
+}
+.taskdate{
+    font-size: 15px;
+    color: rgb(88, 88, 88);
+    margin-left: 850px;
+}
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: royalblue;
+}
+
+.hidden{
+    display: none;
+}
+
+.pageheading{
+    height: 10%;
+    padding: 40px;
+    padding-top: 20px;
+    font-size: 20px;
+    background-color: #dedede;
+    border-left: 8px solid #488bbe;
+}
+
+.pagelist{
+    height: 70%;
+    padding: 40px;
+    padding-top: 20px;
+    font-size: 20px;
+}
+
+#weekdays, #days{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    padding: 40px;
+    padding-bottom: 0px;
+}
+
+#weekdays span{
+    text-align: center;
+    font-weight: bold;
+    color: gray;
+}
+
+.day{
+    height: 60px;
+    background-color: #dadada;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: rgb(88, 88, 88);
+}
+
+.day.today{
+    background-color: #90c7eb;
+    font-weight: bold;
+}
+
+.catrow{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.catrow .cat{
+    flex: 1;
+}
+
+.delcat{
+    cursor: pointer;
+    color: #a3a3a3;
+    font-size: 18px;
+    padding: 2px 6px;
+}
+
+.delcat:hover{
+    color: #d33;
+    font-weight: bold;
+}
+
+#taskheading, .pageheading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.addtask{
+    cursor: pointer;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.addtask:hover{
+    color: #3277a8;
+}
+
+.pagebtn.active{
+    background-color: #d4edf9;
+    border-bottom: 3px solid #3277a8;
+}
+
+.task{
+    transition: background-color 0.3s ease;
+}
+
+.task.done{
+    background-color: #cfe6cf;
+}
+
+.task.done .taskname{
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task.completing{
+    animation: completeTask 0.5s ease;
+}
+
+@keyframes completeTask{
+    0%{ transform: scale(1); opacity: 1; }
+    40%{ transform: scale(1.03) translateX(10px); background-color: #a9dfa9; }
+    100%{ transform: scale(1); opacity: 0.5; }
+}
+
+.task.enter{
+    animation: taskIn 0.3s ease;
+}
+
+@keyframes taskIn{
+    from{ opacity: 0; transform: translateY(-8px); }
+    to{ opacity: 1; transform: translateY(0); }
 }
