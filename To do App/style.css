@@ -130,11 +130,11 @@ html, body{
 }
 
 .task{
-    height: 50px;
+    min-height: 50px;
     width: 100%;
     background-color: #dadada;
     margin: 15px 0px;
-    padding: 0px 20px;
+    padding: 8px 20px;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -143,15 +143,21 @@ html, body{
     font-size: 20px;
     color: rgb(88, 88, 88);
     margin-left: 20px;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 .taskdate{
     font-size: 15px;
     color: rgb(88, 88, 88);
-    margin-left: 850px;
+    margin-left: 20px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 .task-checkbox {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     cursor: pointer;
     accent-color: royalblue;
 }
