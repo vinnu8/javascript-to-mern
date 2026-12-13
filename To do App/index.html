@@ -15,14 +15,6 @@
                 <p id="title">Categories</p>
                 <span id="addcat">+</span>
             </div>
-            <div class="catrow">
-                <button class="cat" data-page="dailypage">Daily Tasks</button>
-                <span class="delcat" title="Delete category">&times;</span>
-            </div>
-            <div class="catrow">
-                <button class="cat" data-page="clgpage">Clg Tasks</button>
-                <span class="delcat" title="Delete category">&times;</span>
-            </div>
         </div>
     </section>
     <section id="homepage" class="page">
@@ -31,35 +23,19 @@
                 <button id="completed" class="pagebtn" data-filter="completed">Completed</button>
                 <button id="pending" class="pagebtn" data-filter="pending">Pending</button>
             </div>
-            <div id="taskheading">
+            <div id="taskheading" data-group="all">
                 <h2 id="task-title">All tasks</h2>
                 <span class="addtask" title="Add task">+</span>
+            </div>
+            <div id="welcome">
+                <p>No categories or tasks yet. Add a category using the + in the sidebar, and add a task using the + above.</p>
             </div>
             <div id="tasklist">
                 <div id="pendings" data-group="pending">
                     <p class="title">Pending Tasks</p>
-                    <div class="task">
-                        <input type="checkbox" class="task-checkbox">
-                        <p class="taskname">Task 1</p>
-                        <p class="taskdate">2024-06-01</p>
-                    </div>
-                    <div class="task">
-                        <input type="checkbox" class="task-checkbox">
-                        <p class="taskname">Task 2</p>
-                        <p class="taskdate">2024-06-01</p>
-                    </div>
                 </div>
                 <div id="completed" data-group="completed">
                     <p class="title">Completed Tasks</p>
-                    <div class="task">
-                        <input type="checkbox" class="task-checkbox" checked>
-                        <p class="taskname">Task 1</p>
-                        <p class="taskdate">2024-06-03</p>
-                    </div>
-                    <div class="task">
-                        <input type="checkbox" class="task-checkbox" checked>
-                        <p class="taskname">Task 2</p>
-                        <p class="taskdate">2024-06-03</p>
                 </div>
             </div>
         </div>
@@ -82,47 +58,6 @@
             <div id="days"></div>
         </div>
     </section>
-    <section id="dailypage" class="page hidden">
-        <div class="page-content">
-            <div class="pageheading">
-                <h2>Daily Tasks</h2>
-                <span class="addtask" title="Add task">+</span>
-            </div>
-            <div class="pagelist">
-                <div class="task">
-                    <input type="checkbox" class="task-checkbox">
-                    <p class="taskname">Task 1</p>
-                    <p class="taskdate">2024-06-01</p>
-                </div>
-                <div class="task">
-                    <input type="checkbox" class="task-checkbox">
-                    <p class="taskname">Task 2</p>
-                    <p class="taskdate">2024-06-01</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="clgpage" class="page hidden">
-        <div class="page-content">
-            <div class="pageheading">
-                <h2>Clg Tasks</h2>
-                <span class="addtask" title="Add task">+</span>
-            </div>
-            <div class="pagelist">
-                <div class="task">
-                    <input type="checkbox" class="task-checkbox">
-                    <p class="taskname">Task 1</p>
-                    <p class="taskdate">2024-06-01</p>
-                </div>
-                <div class="task">
-                    <input type="checkbox" class="task-checkbox">
-                    <p class="taskname">Task 2</p>
-                    <p class="taskdate">2024-06-01</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <script src="script.js"></script>
 </body>
 </html>

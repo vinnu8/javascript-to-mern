@@ -21,6 +21,15 @@ document.querySelectorAll('.cat').forEach((button)=>{
     })
 })
 
+//Default screen: shown only when there are no categories and no tasks
+function updateWelcome() {
+    var isEmpty = !document.querySelector('.cat') && !document.querySelector('.task');
+    document.getElementById('welcome').classList.toggle('hidden', !isEmpty);
+    document.getElementById('buttons').classList.toggle('hidden', isEmpty);
+    document.getElementById('tasklist').classList.toggle('hidden', isEmpty);
+}
+updateWelcome();
+
 //Add category
 document.getElementById('addcat').addEventListener('click', function () {
     var name = prompt('Category name?');
@@ -57,6 +66,7 @@ document.getElementById('addcat').addEventListener('click', function () {
     document.body.appendChild(section);
 
     showPage(pageId);
+    updateWelcome();
 });
 
 //Open a category page, or delete a category
@@ -74,9 +84,16 @@ function deleteCategory(deleteBtn) {
     var page = document.getElementById(catBtn.dataset.page);
     if (!confirm('Delete "' + catBtn.textContent.trim() + '" category?')) return;
     var wasVisible = page && !page.classList.contains('hidden');
+    if (page) {
+        page.querySelectorAll('.task').forEach(function (task) {
+            var syncTask = getSyncTask(task);
+            if (syncTask) syncTask.remove();
+        });
+    }
     row.remove();
     if (page) page.remove();
     if (wasVisible) showPage('homepage');
+    updateWelcome();
 }
 
 //Add a task
@@ -98,6 +115,17 @@ function createTask(name, date) {
     return task;
 }
 
+//A task added in a category also appears in All Tasks; link the two copies
+var syncCounter = 0;
+function getSyncTask(task) {
+    if (!task || !task.dataset.syncId) return null;
+    var copies = document.querySelectorAll('.task[data-sync-id="' + task.dataset.syncId + '"]');
+    for (var i = 0; i < copies.length; i++) {
+        if (copies[i] !== task) return copies[i];
+    }
+    return null;
+}
+
 document.addEventListener('click', function (event) {
     if (!event.target.classList.contains('addtask')) return;
     var page = event.target.closest('.page');
@@ -108,7 +136,18 @@ document.addEventListener('click', function (event) {
     var todayText = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
     var date = prompt('Task date (YYYY-MM-DD)?', todayText);
     if (date === null) return;
-    list.appendChild(createTask(name.trim(), date.trim() || todayText));
+    var taskName = name.trim();
+    var taskDate = date.trim() || todayText;
+    var task = createTask(taskName, taskDate);
+    list.appendChild(task);
+    if (page.id !== 'homepage') {
+        syncCounter++;
+        task.dataset.syncId = syncCounter;
+        var allTasksCopy = createTask(taskName, taskDate);
+        allTasksCopy.dataset.syncId = syncCounter;
+        document.getElementById('pendings').appendChild(allTasksCopy);
+    }
+    updateWelcome();
 });
 
 //Filters: Completed / Pending / Overdue. (click again to show all)
@@ -143,11 +182,27 @@ document.addEventListener('change', function (event) {
             if (task.closest('#homepage')) {
                 document.querySelector('[data-group="completed"]').appendChild(task);
             }
+            var syncTask = getSyncTask(task);
+            if (syncTask) {
+                syncTask.querySelector('.task-checkbox').checked = true;
+                syncTask.classList.add('done');
+                if (syncTask.closest('#homepage')) {
+                    document.querySelector('[data-group="completed"]').appendChild(syncTask);
+                }
+            }
         }, 500);
     } else {
         task.classList.remove('done', 'completing');
         if (task.closest('#homepage')) {
             document.querySelector('[data-group="pending"]').appendChild(task);
+        }
+        var syncTask = getSyncTask(task);
+        if (syncTask) {
+            syncTask.querySelector('.task-checkbox').checked = false;
+            syncTask.classList.remove('done', 'completing');
+            if (syncTask.closest('#homepage')) {
+                document.querySelector('[data-group="pending"]').appendChild(syncTask);
+            }
         }
     }
 });
