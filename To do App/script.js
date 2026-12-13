@@ -94,6 +94,7 @@ function deleteCategory(deleteBtn) {
     if (page) page.remove();
     if (wasVisible) showPage('homepage');
     updateWelcome();
+    updateCalendarMarks();
 }
 
 //Add a task
@@ -148,6 +149,7 @@ document.addEventListener('click', function (event) {
         document.getElementById('pendings').appendChild(allTasksCopy);
     }
     updateWelcome();
+    updateCalendarMarks();
 });
 
 //Filters: Completed / Pending / Overdue. (click again to show all)
@@ -207,6 +209,51 @@ document.addEventListener('change', function (event) {
     }
 });
 
+//Calendar marks: a small label in a day cell showing the category of each task due that day
+function getTaskCategory(task) {
+    var page = task.closest('.page');
+    if (page && page.id !== 'homepage') {
+        var heading = page.querySelector('.pageheading h2');
+        return heading ? heading.textContent.trim() : '';
+    }
+    var syncTask = getSyncTask(task);
+    if (syncTask) {
+        var syncPage = syncTask.closest('.page');
+        if (syncPage && syncPage.id !== 'homepage') {
+            var syncHeading = syncPage.querySelector('.pageheading h2');
+            if (syncHeading) return syncHeading.textContent.trim();
+        }
+    }
+    return 'All Tasks';
+}
+
+function updateCalendarMarks() {
+    document.querySelectorAll('.daymark').forEach(function (mark) {
+        mark.remove();
+    });
+    var cellsByDate = {};
+    document.querySelectorAll('.day[data-date]').forEach(function (cell) {
+        cellsByDate[cell.dataset.date] = cell;
+    });
+    var shown = {};
+    document.querySelectorAll('.task').forEach(function (task) {
+        var dateEl = task.querySelector('.taskdate');
+        if (!dateEl) return;
+        var taskDate = dateEl.textContent.trim();
+        var cell = cellsByDate[taskDate];
+        if (!cell) return;
+        var categoryName = getTaskCategory(task);
+        if (!categoryName) return;
+        var key = taskDate + '|' + categoryName;
+        if (shown[key]) return;
+        shown[key] = true;
+        var mark = document.createElement('div');
+        mark.className = 'daymark';
+        mark.textContent = categoryName;
+        cell.appendChild(mark);
+    });
+}
+
 // Fill the calendar with the current month's days
 var today = new Date();
 var totalDays = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
@@ -226,8 +273,11 @@ for (var day = 1; day <= totalDays; day++) {
     var dayDiv = document.createElement('div');
     dayDiv.className = 'day';
     dayDiv.textContent = day;
+    dayDiv.dataset.date = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
     if (day === today.getDate()) {
         dayDiv.classList.add('today');
     }
     daysContainer.appendChild(dayDiv);
 }
+
+updateCalendarMarks();
