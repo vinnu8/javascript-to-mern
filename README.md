@@ -76,7 +76,7 @@ My journey of learning JavaScript, strengthening my frontend skills, exploring A
 |---|---|---|
 | Smart Tip Calculator | Variables, operators, functions | ✅ Done |
 | Quiz Application | Conditions, loops, Functions | ✅ Done |
-| To-do Application | Arrays, DOM | ⏳ Upcoming |
+| To-do Application | Arrays, DOM | ✅ Done |
 | Notes Application | Local Storage | ⏳ Upcoming |
 | Weather Application | APIs, Async/Await | ⏳ Upcoming |
 | Movie Explorer | API integration | ⏳ Upcoming |
