@@ -13,10 +13,10 @@ It became an opportunity to apply multiple JavaScript concepts together to build
 
 
 ### Home Page
-![Home Page](Screenshots/home.png)
+![Home Page](./Screenshots/home.png)
 
 ### Calendar
-![Calendar](Screenshots/calendar.png)
+![Calendar](./Screenshots/calendar.png)
 
 ## Features
 
