@@ -1,7 +1,7 @@
 
 ## From JavaScript to MERN
 
-**A hands-on journey from JavaScript fundamentals to full-stack development.**
+**A hands-on journey from JavaScript fundamentals to full-stack development(with mern).**
 
 Welcome to my learning repository!
 
