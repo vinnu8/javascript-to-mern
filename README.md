@@ -20,7 +20,7 @@ My journey of learning JavaScript, strengthening my frontend skills, exploring A
 
 | Technology | Status |
 |---|---|
-| HTML5 | Learning / Practicing |
+| HTML5 | Practicing |
 | CSS3 | Learning / Practicing |
 | JavaScript | Currently Learning |
 | React.js | Upcoming |
